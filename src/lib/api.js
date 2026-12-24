@@ -1,6 +1,4 @@
-
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000";
+export const API_BASE_URL = "";
 
 export const apiRequest = async (endpoint, options = {}) => {
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
@@ -29,5 +27,3 @@ export const apiRequest = async (endpoint, options = {}) => {
 
   return result;
 };
-
-export { API_BASE_URL };
