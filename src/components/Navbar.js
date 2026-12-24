@@ -155,7 +155,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-6 xl:gap-8 md:flex">
+        <div className="hidden items-center gap-6 xl:gap-8 xl:flex">
           {publicLinks.map((item) => (
             <Link
               key={item.href}
@@ -167,7 +167,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           {!isPending && !user && (
             <>
               <Link
@@ -243,14 +243,14 @@ export default function Navbar() {
           onClick={() => setMobileOpen((previous) => !previous)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#e9f3ed] text-[#176b45] md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#e9f3ed] text-[#176b45] xl:hidden"
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </nav>
 
       {mobileOpen && (
-        <div className="border-t border-[#e5e9e5] bg-white px-5 py-5 shadow-lg md:hidden">
+        <div className="border-t border-[#e5e9e5] bg-white px-5 py-5 shadow-lg xl:hidden">
           <div className="container-width flex flex-col gap-1">
             {publicLinks.map((item) => (
               <Link
