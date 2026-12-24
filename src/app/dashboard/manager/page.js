@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bell, Package,
+import {
+  Bell,
+  Package,
   Plus,
   CalendarDays,
   Users,
@@ -17,7 +19,8 @@ import { Bell, Package,
   UtensilsCrossed,
   TrendingUp,
   ClipboardList,
-  UserRound, } from "lucide-react";
+  UserRound,
+} from "lucide-react";
 import toast from "react-hot-toast";
 import { useSession } from "@/lib/auth-client";
 import { apiRequest } from "@/lib/api";
@@ -106,39 +109,12 @@ export default function ManagerDashboard() {
       return;
     }
 
-    let active = true;
+    const timer = setTimeout(() => {
+      loadDashboard();
+    }, 0);
 
-    const fetchDashboard = async () => {
-      setLoading(true);
-      setError("");
-
-      try {
-        const [packageResult, bookingResult] = await Promise.all([
-          apiRequest("/api/packages/manager/mine"),
-          apiRequest("/api/bookings/manager/mine"),
-        ]);
-
-        if (active) {
-          setPackages(packageResult.data || []);
-          setBookings(bookingResult.data || []);
-        }
-      } catch (err) {
-        if (active) {
-          setError(err.message || "Unable to load dashboard information.");
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
-      }
-    };
-
-    fetchDashboard();
-
-    return () => {
-      active = false;
-    };
-  }, [session, isPending, router]);
+    return () => clearTimeout(timer);
+  }, [session, isPending, router, loadDashboard]);
 
   const handleAccept = async (bookingId) => {
     setProcessingId(bookingId);
@@ -357,9 +333,7 @@ export default function ManagerDashboard() {
                 <Bell size={22} />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="font-bold text-[#17251f]">
-                  Notifications
-                </h3>
+                <h3 className="font-bold text-[#17251f]">Notifications</h3>
                 <p className="mt-1 text-xs text-gray-500">
                   View booking requests and event updates
                 </p>
@@ -375,15 +349,14 @@ export default function ManagerDashboard() {
                 <UserRound size={22} />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="font-bold text-[#17251f]">
-                  Business Profile
-                </h3>
+                <h3 className="font-bold text-[#17251f]">Business Profile</h3>
                 <p className="mt-1 text-xs text-gray-500">
                   Update your personal and business information
                 </p>
               </div>
               <ArrowRight size={18} className="text-gray-400 transition group-hover:translate-x-1 group-hover:text-primary" />
             </Link>
+
             <Link
               href="/dashboard/manager/packages/new"
               className="group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-5 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
@@ -392,9 +365,7 @@ export default function ManagerDashboard() {
                 <Plus size={23} />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="font-bold text-[#17251f]">
-                  Create Package
-                </h3>
+                <h3 className="font-bold text-[#17251f]">Create Package</h3>
                 <p className="mt-1 text-xs text-gray-500">
                   Add a new catering package
                 </p>
@@ -410,9 +381,7 @@ export default function ManagerDashboard() {
                 <Package size={23} />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="font-bold text-[#17251f]">
-                  Manage Packages
-                </h3>
+                <h3 className="font-bold text-[#17251f]">Manage Packages</h3>
                 <p className="mt-1 text-xs text-gray-500">
                   Edit and manage your packages
                 </p>
@@ -428,9 +397,7 @@ export default function ManagerDashboard() {
                 <ClipboardList size={23} />
               </div>
               <div className="min-w-0 flex-1">
-                <h3 className="font-bold text-[#17251f]">
-                  View Bookings
-                </h3>
+                <h3 className="font-bold text-[#17251f]">View Bookings</h3>
                 <p className="mt-1 text-xs text-gray-500">
                   Review customer requests
                 </p>
@@ -534,7 +501,7 @@ export default function ManagerDashboard() {
 
                           <p className="flex items-center gap-2">
                             <TrendingUp size={15} />
-                            {formatPrice(booking.totalPrice)}
+                            {formatPrice(booking.totalAmount)}
                           </p>
                         </div>
 
