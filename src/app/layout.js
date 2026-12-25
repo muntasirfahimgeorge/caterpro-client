@@ -15,12 +15,36 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://caterpro-client-eight.vercel.app"),
   title: {
     default: "CaterPro | Professional Catering Management",
     template: "%s | CaterPro",
   },
   description:
     "Discover catering packages, manage event bookings, and organize your catering business with CaterPro.",
+  applicationName: "CaterPro",
+  keywords: [
+    "CaterPro",
+    "catering services",
+    "event catering",
+    "catering packages",
+    "catering management",
+    "event booking",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "CaterPro",
+    title: "CaterPro | Professional Catering Management",
+    description:
+      "Discover catering packages and manage your event bookings with CaterPro.",
+    url: "https://caterpro-client-eight.vercel.app",
+  },
+  twitter: {
+    card: "summary",
+    title: "CaterPro | Professional Catering Management",
+    description:
+      "Discover catering packages and manage your event bookings with CaterPro.",
+  },
 };
 
 export default function RootLayout({ children }) {
