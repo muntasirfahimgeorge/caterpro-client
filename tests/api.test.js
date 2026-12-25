@@ -128,3 +128,67 @@ test("throws the server message for unsuccessful responses", async (t) => {
     message: "Access denied",
   });
 });
+test("handles an empty successful response", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    new Response(null, { status: 204 })
+  );
+
+  const result = await apiRequest("/api/test");
+  assert.deepEqual(result, {});
+});
+
+test("rejects unsuccessful API payloads even with HTTP 200", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    new Response(JSON.stringify({
+      success: false,
+      message: "Operation rejected",
+    }), { status: 200 })
+  );
+
+  await assert.rejects(apiRequest("/api/test"), {
+    message: "Operation rejected",
+  });
+});
+
+test("uses HTTP status when the server provides no error message", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    new Response(JSON.stringify({ success: false }), { status: 500 })
+  );
+
+  await assert.rejects(apiRequest("/api/test"), {
+    message: "Request failed with status 500.",
+  });
+});
+
+test("preserves an explicitly supplied content type", async (t) => {
+  let requestOptions;
+
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    requestOptions = options;
+    return new Response(JSON.stringify({ success: true }), { status: 200 });
+  });
+
+  await apiRequest("/api/test", {
+    method: "POST",
+    headers: { "Content-Type": "application/custom+json" },
+    body: "{}",
+  });
+
+  assert.equal(
+    requestOptions.headers.get("Content-Type"),
+    "application/custom+json"
+  );
+});
+
+test("does not add a content type to requests without a body", async (t) => {
+  let requestOptions;
+
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    requestOptions = options;
+    return new Response(JSON.stringify({ success: true }), { status: 200 });
+  });
+
+  await apiRequest("/api/test");
+
+  assert.equal(requestOptions.headers.has("Content-Type"), false);
+});
