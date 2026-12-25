@@ -38,6 +38,8 @@ const InputField = ({
   icon: Icon,
   type = "text",
   readOnly = false,
+  required = false,
+  autoComplete = "off",
 }) => (
   <div>
     <label
@@ -61,7 +63,15 @@ const InputField = ({
         onChange={onChange}
         placeholder={placeholder}
         readOnly={readOnly}
-        maxLength={name === "address" || name === "businessAddress" ? 300 : 1000}
+        required={required}
+        autoComplete={autoComplete}
+        maxLength={
+          name === "address" || name === "businessAddress"
+            ? 300
+            : name === "phone"
+              ? 30
+              : 1000
+        }
         className={`w-full rounded-xl border border-[#e2e9e3] bg-white py-3 pl-11 pr-4 text-sm text-[#17251f] outline-none transition placeholder:text-gray-400 focus:border-[#176b45] focus:ring-2 focus:ring-[#176b45]/10 ${
           readOnly ? "cursor-not-allowed bg-gray-50 text-gray-500" : ""
         }`}
@@ -273,6 +283,8 @@ export default function ProfileForm({ role }) {
                 onChange={handleChange}
                 placeholder="Enter your full name"
                 icon={UserRound}
+                required
+                autoComplete="name"
               />
 
               <InputField
@@ -283,6 +295,7 @@ export default function ProfileForm({ role }) {
                 placeholder="Your email"
                 icon={Mail}
                 readOnly
+                autoComplete="email"
               />
 
               <InputField
@@ -292,6 +305,8 @@ export default function ProfileForm({ role }) {
                 onChange={handleChange}
                 placeholder="Enter your phone number"
                 icon={Phone}
+                type="tel"
+                autoComplete="tel"
               />
 
               <InputField
@@ -312,6 +327,7 @@ export default function ProfileForm({ role }) {
               onChange={handleChange}
               placeholder="Enter your address"
               icon={MapPin}
+              autoComplete="street-address"
             />
 
             {isManager && (
@@ -338,6 +354,8 @@ export default function ProfileForm({ role }) {
                     onChange={handleChange}
                     placeholder="Enter your catering business name"
                     icon={Building2}
+                    required
+                    autoComplete="organization"
                   />
 
                   <InputField
@@ -347,6 +365,7 @@ export default function ProfileForm({ role }) {
                     onChange={handleChange}
                     placeholder="Enter your business address"
                     icon={MapPin}
+                    autoComplete="street-address"
                   />
                 </div>
               </div>
