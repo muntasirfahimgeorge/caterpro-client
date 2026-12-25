@@ -1,3 +1,12 @@
+export const metadata = {
+  title: "Page Not Found",
+  description:
+    "The page you requested could not be found. Explore CaterPro catering packages and services.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 import Link from "next/link";
 import { ArrowLeft, Home, SearchX } from "lucide-react";
 
