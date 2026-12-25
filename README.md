@@ -80,3 +80,16 @@ Never commit private environment files or API credentials. Authentication, autho
 
 ## Assignment
 Assignment 10 – CaterPro
+## Quality Checks
+
+Before deployment, run:
+
+- npm run lint — Check code quality with ESLint.
+- npm run build — Generate and verify the production build.
+
+## Deployment
+
+- Frontend hosting: Vercel
+- Backend hosting: Render
+- Production API requests use the Next.js rewrite configuration.
+- Configure the required environment variables in the hosting provider before deployment.
