@@ -93,3 +93,26 @@ Before deployment, run:
 - Backend hosting: Render
 - Production API requests use the Next.js rewrite configuration.
 - Configure the required environment variables in the hosting provider before deployment.
+
+## Automated Tests
+
+CaterPro uses Node.js built-in test runner, so no additional testing dependency is required.
+
+Run the automated tests:
+
+    npm test
+
+The API request helper tests cover:
+- Successful JSON responses.
+- Request headers and credentials.
+- Custom cache and authorization headers.
+- FormData content handling.
+- Network connection failures.
+- Request cancellation with AbortError.
+- Invalid JSON responses.
+- Server-side error responses.
+
+Run the tests and lint checks before committing changes:
+
+    npm test
+    npm run lint
