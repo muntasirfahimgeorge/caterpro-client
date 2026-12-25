@@ -169,7 +169,7 @@ export default function ContactPage() {
           </div>
 
           {submitted && (
-            <div className="mb-6 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-green-800">
+            <div role="status" aria-live="polite" className="mb-6 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-green-800">
               <CheckCircle2 size={21} className="mt-0.5 shrink-0" />
               <div>
                 <p className="font-semibold">Message received!</p>
@@ -180,7 +180,7 @@ export default function ContactPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} aria-busy={submitting} className="space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className="mb-2 block text-sm font-semibold text-[#18392d]">
@@ -189,6 +189,7 @@ export default function ContactPage() {
                 <input
                   id="contact-name"
                   name="name"
+                  autoComplete="name"
                   value={form.name}
                   onChange={handleChange}
                   required
@@ -206,6 +207,7 @@ export default function ContactPage() {
                 <input
                   id="contact-email"
                   name="email"
+                  autoComplete="email"
                   type="email"
                   value={form.email}
                   onChange={handleChange}
@@ -250,7 +252,7 @@ export default function ContactPage() {
                 placeholder="Write your message here..."
                 className="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#36845c] focus:ring-2 focus:ring-[#36845c]/15"
               />
-              <p className="mt-2 text-right text-xs text-gray-400">
+              <p aria-live="polite" className="mt-2 text-right text-xs text-gray-400">
                 {form.message.length}/3000 characters
               </p>
             </div>
